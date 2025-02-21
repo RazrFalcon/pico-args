@@ -788,6 +788,13 @@ impl From<[&'static str; 2]> for Keys {
     }
 }
 
+impl From<(&'static str, &'static str)> for Keys {
+    #[inline]
+    fn from(v: (&'static str, &'static str)) -> Self {
+        [v.0, v.1].into()
+    }
+}
+
 fn validate_shortflag(short_key: &'static str) {
     let mut chars = short_key[1..].chars();
     if let Some(first) = chars.next() {
